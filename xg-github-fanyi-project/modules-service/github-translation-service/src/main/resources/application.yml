@@ -1,0 +1,40 @@
+# 服务端口
+server:
+  port: ${server-port}
+
+# Spring
+spring:
+  application:
+    name: github-translation-service
+  profiles:
+    active: ${spring.profiles.active}
+  cloud:
+    nacos:
+      server-addr: ${nacos-server-addr}
+      #      username: ${nacos-username}
+      #      password: ${nacos-password}
+      discovery:
+        namespace: ${nacos-namespace}
+        group: DEFAULT_GROUP
+      config:
+        namespace: ${nacos-namespace}
+        group: DEFAULT_GROUP
+        file-extension: yml
+        refresh-enabled: true
+  config:
+    import:
+      - nacos:github-translation-service-${spring.profiles.active}.yml?refresh=true
+
+# =================== Sa-Token (本地兜底配置，token-name 须与网关、auth-service 完全一致) ===================
+sa-token:
+  token-name: satoken
+  is-read-header: true
+  is-read-cookie: false
+  is-read-body: false
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: true
+

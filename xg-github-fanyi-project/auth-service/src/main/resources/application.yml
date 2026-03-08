@@ -1,0 +1,39 @@
+# 服务端口
+server:
+  port: ${server-port}
+
+# Spring
+spring:
+  application:
+    name: auth-service
+  profiles:
+    active: ${spring.profiles.active}
+  cloud:
+    nacos:
+      server-addr: ${nacos-server-addr}
+      #      username: ${nacos-username}
+      #      password: ${nacos-password}
+      discovery:
+        namespace: ${nacos-namespace}
+        group: DEFAULT_GROUP
+      config:
+        namespace: ${nacos-namespace}
+        group: DEFAULT_GROUP
+        file-extension: yml
+  config:
+    import:
+      - nacos:auth-service-${spring.profiles.active}.yml?refresh=true
+
+# =================== Sa-Token (本地兜底配置，确保与网关一致) ===================
+# 注意：token-name 必须与 auth-service、所有下游服务完全相同，否则 Redis 中的 Token 无法跨服务识别
+sa-token:
+  token-name: satoken
+  is-read-header: true
+  is-read-cookie: false
+  is-read-body: false
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: true

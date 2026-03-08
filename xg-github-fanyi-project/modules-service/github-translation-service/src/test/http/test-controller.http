@@ -1,0 +1,31 @@
+@token = 请先调用dev-token接口获取token后替换这里
+
+### 第一步：获取 token（白名单接口，无需鉴权）
+# @no-cookie-jar
+GET http://localhost:8080/test/dev-token
+Accept: application/json
+
+###
+
+### 第二步：健康检查
+# @no-cookie-jar
+GET http://localhost:8080/test/ping
+Accept: application/json
+satoken: 03a6da9f-3ad0-42b6-b8c1-9d4cf02c8e96
+
+###
+
+### 第三步：查看 Nacos 配置（验证热更新）
+# @no-cookie-jar
+GET http://localhost:8080/test/config
+Accept: application/json
+satoken: 03a6da9f-3ad0-42b6-b8c1-9d4cf02c8e96
+
+###
+
+### 【环境变量方式，在 http-client.env.json 填好 token 并选择 dev 环境后使用】
+GET http://localhost:8080/test/ping
+Accept: application/json
+satoken: {{token}}
+
+###

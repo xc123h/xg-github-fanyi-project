@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xg.translation.mapper.UserMapper">
+
+    <!-- 无 JSON 字段，普通 resultMap 即可 -->
+    <resultMap id="UserResultMap" type="com.xg.common.entity.model.entity.User">
+        <id     property="id"                  column="id"/>
+        <result property="githubId"            column="github_id"/>
+        <result property="username"            column="username"/>
+        <result property="avatarUrl"           column="avatar_url"/>
+        <result property="githubAccessToken"   column="github_access_token"/>
+        <result property="openrouterApiKey"    column="openrouter_api_key"/>
+        <result property="defaultModel"        column="default_model"/>
+        <result property="createTime"          column="create_time"/>
+        <result property="updateTime"          column="update_time"/>
+        <result property="isDeleted"           column="is_deleted"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, github_id, username, avatar_url, github_access_token,
+        openrouter_api_key, default_model, create_time, update_time, is_deleted
+    </sql>
+
+</mapper>
